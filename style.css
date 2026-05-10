@@ -1,0 +1,273 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:linear-gradient(135deg,#0f172a,#1e293b,#111827);
+  color:white;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* Background Effects */
+
+body::before{
+  content:"";
+  position:fixed;
+  width:300px;
+  height:300px;
+  background:#ff00aa;
+  border-radius:50%;
+  filter:blur(120px);
+  top:-100px;
+  left:-100px;
+  animation:move1 10s infinite alternate;
+  z-index:-1;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  width:350px;
+  height:350px;
+  background:#00d4ff;
+  border-radius:50%;
+  filter:blur(120px);
+  bottom:-120px;
+  right:-100px;
+  animation:move2 12s infinite alternate;
+  z-index:-1;
+}
+
+@keyframes move1{
+  from{
+    transform:translate(0,0);
+  }
+
+  to{
+    transform:translate(100px,80px);
+  }
+}
+
+@keyframes move2{
+  from{
+    transform:translate(0,0);
+  }
+
+  to{
+    transform:translate(-120px,-80px);
+  }
+}
+
+/* Heading */
+
+h1{
+  text-align:center;
+  padding-top:30px;
+  font-size:3rem;
+  background:linear-gradient(to right,#00d4ff,#ff00aa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:glow 2s infinite alternate;
+}
+
+.subtitle{
+  text-align:center;
+  margin:15px 0 35px;
+  color:#d1d5db;
+}
+
+@keyframes glow{
+  from{
+    filter:drop-shadow(0 0 5px #00d4ff);
+  }
+
+  to{
+    filter:drop-shadow(0 0 20px #ff00aa);
+  }
+}
+
+/* Filters */
+
+.filters{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:35px;
+}
+
+.filters button{
+  padding:12px 22px;
+  border:none;
+  border-radius:30px;
+  background:rgba(255,255,255,0.1);
+  color:white;
+  cursor:pointer;
+  font-size:15px;
+  transition:0.4s;
+  backdrop-filter:blur(10px);
+}
+
+.filters button:hover{
+  transform:translateY(-5px);
+  background:linear-gradient(45deg,#00d4ff,#ff00aa);
+  box-shadow:0 0 20px #00d4ff;
+}
+
+/* Gallery */
+
+.gallery{
+  width:90%;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  padding-bottom:50px;
+}
+
+/* Cards */
+
+.card{
+  position:relative;
+  overflow:hidden;
+  border-radius:20px;
+  cursor:pointer;
+  transition:0.5s;
+  animation:fadeIn 1s ease;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.card img{
+  width:100%;
+  height:280px;
+  object-fit:cover;
+  transition:0.7s;
+}
+
+.card:hover img{
+  transform:scale(1.15) rotate(2deg);
+  filter:brightness(0.6);
+}
+
+/* Overlay */
+
+.overlay{
+  position:absolute;
+  bottom:-100%;
+  left:0;
+  width:100%;
+  padding:20px;
+  background:linear-gradient(transparent,rgba(0,0,0,0.9));
+  transition:0.5s;
+}
+
+.card:hover .overlay{
+  bottom:0;
+}
+
+.overlay h3{
+  color:#00d4ff;
+  margin-bottom:8px;
+}
+
+.overlay p{
+  color:#ddd;
+  font-size:14px;
+}
+
+/* Lightbox */
+
+.lightbox{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.95);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:999;
+}
+
+.lightbox img{
+  width:80%;
+  max-width:900px;
+  border-radius:20px;
+  animation:zoom 0.5s;
+}
+
+@keyframes zoom{
+  from{
+    transform:scale(0.5);
+  }
+
+  to{
+    transform:scale(1);
+  }
+}
+
+.close{
+  position:absolute;
+  top:20px;
+  right:40px;
+  font-size:45px;
+  cursor:pointer;
+}
+
+/* Controls */
+
+.controls{
+  margin-top:20px;
+}
+
+.controls button{
+  padding:15px 22px;
+  margin:0 10px;
+  border:none;
+  border-radius:50%;
+  background:linear-gradient(45deg,#00d4ff,#ff00aa);
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+  transition:0.4s;
+}
+
+.controls button:hover{
+  transform:scale(1.2);
+  box-shadow:0 0 20px #00d4ff;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+  h1{
+    font-size:2rem;
+  }
+
+  .gallery{
+    grid-template-columns:1fr;
+  }
+
+  .lightbox img{
+    width:95%;
+  }
+}

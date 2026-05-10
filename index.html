@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Animated Gallery</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <h1>✨ Modern Animated Gallery ✨</h1>
+
+  <p class="subtitle">
+    Beautiful responsive image gallery with filters, animations & lightbox
+  </p>
+
+  <!-- FILTER BUTTONS -->
+
+  <div class="filters">
+
+    <button onclick="filterImages('all')">All</button>
+
+    <button onclick="filterImages('nature')">Nature</button>
+
+    <button onclick="filterImages('city')">City</button>
+
+    <button onclick="filterImages('animals')">Animals</button>
+
+    <button onclick="filterImages('travel')">Travel</button>
+
+  </div>
+
+  <!-- GALLERY -->
+
+  <div class="gallery">
+
+    <!-- Nature -->
+
+    <div class="card nature">
+      <img src="https://picsum.photos/id/1015/600/500">
+      <div class="overlay">
+        <h3>Mountain Lake</h3>
+        <p>Beautiful natural landscape.</p>
+      </div>
+    </div>
+
+    <div class="card nature">
+      <img src="https://picsum.photos/id/1011/600/500">
+      <div class="overlay">
+        <h3>Forest</h3>
+        <p>Green peaceful forest scenery.</p>
+      </div>
+    </div>
+
+    <div class="card nature">
+      <img src="https://picsum.photos/id/1025/600/500">
+      <div class="overlay">
+        <h3>Sunset</h3>
+        <p>Colorful sunset over mountains.</p>
+      </div>
+    </div>
+
+    <!-- City -->
+
+    <div class="card city">
+      <img src="https://picsum.photos/id/1031/600/500">
+      <div class="overlay">
+        <h3>Modern City</h3>
+        <p>Urban architecture and lights.</p>
+      </div>
+    </div>
+
+    <div class="card city">
+      <img src="https://picsum.photos/id/1043/600/500">
+      <div class="overlay">
+        <h3>Night Streets</h3>
+        <p>Night view of downtown streets.</p>
+      </div>
+    </div>
+
+    <div class="card city">
+      <img src="https://picsum.photos/id/1060/600/500">
+      <div class="overlay">
+        <h3>Skyscrapers</h3>
+        <p>Beautiful skyline view.</p>
+      </div>
+    </div>
+
+    <!-- Animals -->
+
+    <div class="card animals">
+      <img src="https://picsum.photos/id/237/600/500">
+      <div class="overlay">
+        <h3>Dog</h3>
+        <p>Adorable puppy portrait.</p>
+      </div>
+    </div>
+
+    <div class="card animals">
+      <img src="https://picsum.photos/id/1074/600/500">
+      <div class="overlay">
+        <h3>Tiger</h3>
+        <p>Wildlife beauty in jungle.</p>
+      </div>
+    </div>
+
+    <div class="card animals">
+      <img src="https://picsum.photos/id/219/600/500">
+      <div class="overlay">
+        <h3>Bird</h3>
+        <p>Flying high in the sky.</p>
+      </div>
+    </div>
+
+    <!-- Travel -->
+
+    <div class="card travel">
+      <img src="https://picsum.photos/id/1050/600/500">
+      <div class="overlay">
+        <h3>Beach</h3>
+        <p>Relaxing travel destination.</p>
+      </div>
+    </div>
+
+    <div class="card travel">
+      <img src="https://picsum.photos/id/1067/600/500">
+      <div class="overlay">
+        <h3>Adventure</h3>
+        <p>Explore the world beautifully.</p>
+      </div>
+    </div>
+
+    <div class="card travel">
+      <img src="https://picsum.photos/id/1040/600/500">
+      <div class="overlay">
+        <h3>Road Trip</h3>
+        <p>Travel memories forever.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LIGHTBOX -->
+
+  <div class="lightbox" id="lightbox">
+
+    <span class="close">&times;</span>
+
+    <img id="lightbox-img">
+
+    <div class="controls">
+
+      <button id="prev">❮</button>
+
+      <button id="next">❯</button>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
